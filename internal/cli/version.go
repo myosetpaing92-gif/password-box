@@ -14,7 +14,7 @@ func newVersionCommand() *cobra.Command {
 		Short: "Print the application version",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			_, err := fmt.Fprintln(cmd.OutOrStdout(), "pbox "+version)
+			_, err := fmt.Fprintln("pbox "+version)
 			if err != nil {
 				return fmt.Errorf("%w: %w", errOutput, err)
 			}
