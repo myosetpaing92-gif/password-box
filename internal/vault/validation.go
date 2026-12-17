@@ -1,6 +1,10 @@
 package vault
 
-import "errors"
+import (
+	"errors"
+	"strings"
+	"unicode/utf8"
+)
 
 var ErrInvalidKey = errors.New("invalid entry key")
 
@@ -25,5 +29,17 @@ func validateKey(key string) error {
 		return ErrInvalidKey
 	}
 
+	return nil
+}
+
+var ErrInvalidValue = errors.New("invalid entry value")
+
+func validateValue(value string) error {
+	if len(value) < 1 || len(value) > 65_536 {
+		return ErrInvalidValue
+	}
+	if !utf8.ValidString(value) || strings.ContainsRune(value, '\x00') {
+		return ErrInvalidValue
+	}
 	return nil
 }
