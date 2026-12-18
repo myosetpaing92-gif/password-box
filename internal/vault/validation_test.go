@@ -32,3 +32,15 @@ func TestValidateValue(t *testing.T) {
 		}
 	}
 }
+
+func TestValidateKeyLength(t *testing.T) {
+	maxKey := strings.Repeat("a", 128)
+
+	if err := validateKey(maxKey); err != nil {
+		t.Errorf("128-character key should pass, got %v", err)
+	}
+
+	if err := validateKey(maxKey + "a"); err != ErrInvalidKey {
+		t.Errorf("129-character key should return ErrInvalidKey, got %v", err)
+	}
+}
