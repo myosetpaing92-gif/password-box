@@ -52,4 +52,21 @@ func TestEncryptionRoundTrip(t *testing.T) {
 	if got != nil {
 		t.Error("expected no plaintext when ciphertext authentication fails")
 	}
+
+	wrongKey, err := DeriveKey(
+		[]byte("a different master password"),
+		[]byte("0123456789abcdef"),
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer clear(wrongKey)
+
+	got, err = Decrypt(wrongKey, nonce, ciphertext, header)
+	if err != ErrAuthentication {
+		t.Fatalf("wrong password error = %v, want ErrAuthentication", err)
+	}
+	if got != nil {
+		t.Error("expected no plaintext when using the wrong password")
+	}
 }
